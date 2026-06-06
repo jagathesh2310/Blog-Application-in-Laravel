@@ -1,0 +1,22 @@
+{
+    "recommendations": [
+        "azemath.one-monokai",
+        "zhuangtongfa.material-theme",
+        "pkief.material-icon-theme",
+        "bmewburn.vscode-intelephense-client",
+        "amiralizadeh9480.laravel-extra-intellisense",
+        "codingyu.laravel-goto-view",
+        "onecentlin.laravel5-snippets",
+        "ryannaddy.laravel-artisan",
+        "formulahendry.auto-rename-tag",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "streetsidesoftware.code-spell-checker",
+        "bradlc.vscode-tailwindcss",
+        "mikestead.dotenv",
+        "christian-kohler.path-intellisense",
+        "eamodio.gitlens",
+        "naumovs.color-highlight",
+        "wakatime.vscode-wakatime"
+    ]
+}
