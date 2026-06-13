@@ -1,29 +1,30 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\FrontPanel;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
-use App\Models\Category;
-use App\Models\Tag;
-use Auth;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        $latest_articles = Article::latest()->take(6)->published()->get();
-        $popular_articles = Article::latest()->take(6)->published()->get();
-        return view("front-panel.index", compact('latest_articles', 'popular_articles'));
+        $latestArticles = Article::query()
+            ->where('status', 'published')
+            ->latest()
+            ->limit(6)
+            ->get();
+
+        // Get popular articles by view count
+        $popularArticles = Article::query()
+            ->where('status', 'published')
+            ->withCount('likedUsers')
+            ->latest()
+            ->limit(6)
+            ->get();
+
+        return view('front-panel.index', compact('latestArticles', 'popularArticles'));
     }
-    public function categories()
-    {
-
-    }
-
-    public function tags()
-    {
-
-    }
-
 }

@@ -1,14 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Article extends Model
 {
-    use SoftDeletes, HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'title',
@@ -17,29 +23,77 @@ class Article extends Model
         'user_id',
         'category_id',
         'image',
-
     ];
-    public function tags(){
-        return $this->belongsToMany(Tag::class,'article_tags');
+
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'deleted_at' => 'datetime',
+    ];
+
+    /**
+     * Get the tags associated with this article.
+     */
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class, 'article_tags');
     }
-    public function user(){
-       return $this->belongsTo(User::class);
+
+    /**
+     * Get the author of this article.
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
-    public function category(){
+
+    /**
+     * Get the category of this article.
+     */
+    public function category(): BelongsTo
+    {
         return $this->belongsTo(Category::class);
     }
-   public function scopePublished($query){
-       return $query->where('status','published');
-   }
-   public function comments(){
-        return $this->hasMany(Comment::class);
-   }
-   public function views(){
-        return $this->belongsToMany(User::class,'article_user')
-            ->withPivot('like');
-   }
-   public function likedUsers(){
-        return $this->views()->wherePivot('like',true);
-   }
 
+    /**
+     * Get the comments for this article.
+     */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
+     * Get the feedback for this article.
+     */
+    public function feedback(): HasMany
+    {
+        return $this->hasMany(Feedback::class);
+    }
+
+    /**
+     * Get the users who have viewed this article.
+     */
+    public function views(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'article_user')
+            ->withPivot('like')
+            ->withTimestamps();
+    }
+
+    /**
+     * Get the users who have liked this article.
+     */
+    public function likedUsers(): BelongsToMany
+    {
+        return $this->views()->wherePivot('like', true);
+    }
+
+    /**
+     * Scope query to only published articles.
+     */
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('status', 'published');
+    }
 }

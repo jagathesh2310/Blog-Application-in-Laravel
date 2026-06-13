@@ -29,7 +29,7 @@
     },
     "editor.acceptSuggestionOnCommitCharacter": false,
     "editor.suggest.snippetsPreventQuickSuggestions": false,
-    "workbench.colorTheme": "Default Dark+",
+    "workbench.colorTheme": "Dark+",
     "workbench.iconTheme": "vs-seti",
     "workbench.editor.tabSizing": "shrink",
     "workbench.editor.enablePreviewFromQuickOpen": false,

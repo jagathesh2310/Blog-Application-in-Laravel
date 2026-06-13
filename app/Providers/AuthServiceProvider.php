@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
-// use Illuminate\Support\Facades\Gate;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Comment;
@@ -19,7 +20,6 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        //
         Article::class => ArticlePolicy::class,
         Category::class => CategoriePolicy::class,
         Comment::class => CommentPolicy::class,

@@ -3,33 +3,33 @@
 use App\Http\Controllers\BackPanel\AdminDashboard;
 use App\Http\Controllers\BackPanel\CategoryController;
 use App\Http\Controllers\BackPanel\HomeController;
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 Route::group([
     'as' => 'back-panel.',
-    'prefix' => 'back-panel'
+    'prefix' => 'back-panel',
+    'middleware' => ['auth'],
 ], function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
-//admin route
-    Route::get('/role', [AdminDashboard::class, 'index']);
-    Route::get('/createrole', [AdminDashboard::class, 'create']);
-    Route::post('/storerole', [AdminDashboard::class, 'store']);
-    Route::get('/editrole', [AdminDashboard::class, 'edit']);
-    Route::post('/updaterole', [AdminDashboard::class, 'update']);
-    Route::post('/deleterole', [AdminDashboard::class, 'delete']);
-    Route::get('/assign', [AdminDashboard::class, 'roleassign']);
-    Route::post('/Assignrole', [AdminDashboard::class, 'assign']);
-    Route::get('/logout', function () {
-        Auth::logout();
-        return redirect('/login');
+
+    // Admin roles management - REST resource (admin only)
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('roles', AdminDashboard::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+
+        // Role assignment
+        Route::get('roles-assign', [AdminDashboard::class, 'roleassign'])->name('roles.assign');
+        Route::post('roles-assign', [AdminDashboard::class, 'assign'])->name('roles.assign.store');
+
+        // Categories management - REST resource
+        Route::resource('categories', CategoryController::class);
     });
 
-
-//category route
-    Route::get('/categorylist', [CategoryController::class, 'index']);
-    Route::get('/categorycreate', [CategoryController::class, 'create']);
-    Route::post('/categorystore', [CategoryController::class, 'store']);
-    Route::post('/categoryedit', [CategoryController::class, 'edit']);
-    Route::post('/categoryupdate', [CategoryController::class, 'update']);
-    Route::post('/categorydelete', [CategoryController::class, 'delete']);
+    // Logout
+    Route::post('logout', function () {
+        Auth::logout();
+        session()->invalidate();
+        session()->regenerateToken();
+        return redirect('/login');
+    })->name('logout');
 });

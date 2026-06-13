@@ -1,24 +1,33 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
+use App\Models\Article;
 use App\Models\Comment;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Carbon;
 
+/**
+ * @extends Factory<Comment>
+ */
 class CommentFactory extends Factory
 {
     protected $model = Comment::class;
 
-    public function definition()
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
     {
         return [
-            'content' => $this->faker->word(),
-            'article_id' => $this->faker->randomNumber(),
-            'user_id' => $this->faker->randomNumber(),
-            'parent_id' => $this->faker->randomNumber(),
-            'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
+            'content' => $this->faker->paragraph(),
+            'article_id' => Article::factory(),
+            'user_id' => User::factory(),
+            'parent_id' => null,
         ];
     }
 }

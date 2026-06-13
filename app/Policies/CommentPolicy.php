@@ -1,41 +1,67 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Policies;
 
 use App\Models\Comment;
 use App\Models\User;
-use Illuminate\Auth\Access\HandlesAuthorization;
 
 class CommentPolicy
 {
-    use HandlesAuthorization;
-
-    public function viewAny(User $user)
+    /**
+     * Determine whether the user can view any comments.
+     */
+    public function viewAny(User $user): bool
     {
-
+        return true;
     }
 
-    public function view(User $user, Comment $comment)
+    /**
+     * Determine whether the user can view the comment.
+     */
+    public function view(User $user, Comment $comment): bool
     {
+        return true;
     }
 
-    public function create(User $user)
+    /**
+     * Determine whether the user can create comments.
+     */
+    public function create(User $user): bool
     {
+        return true;
     }
 
-    public function update(User $user, Comment $comment)
+    /**
+     * Determine whether the user can update the comment.
+     */
+    public function update(User $user, Comment $comment): bool
     {
+        return $user->id === $comment->user_id || $user->hasRole('admin');
     }
 
-    public function delete(User $user, Comment $comment)
+    /**
+     * Determine whether the user can delete the comment.
+     */
+    public function delete(User $user, Comment $comment): bool
     {
+        return $user->id === $comment->user_id || $user->hasRole('admin');
     }
 
-    public function restore(User $user, Comment $comment)
+    /**
+     * Determine whether the user can restore the comment.
+     */
+    public function restore(User $user, Comment $comment): bool
     {
+        return $user->id === $comment->user_id || $user->hasRole('admin');
     }
 
-    public function forceDelete(User $user, Comment $comment)
+    /**
+     * Determine whether the user can permanently delete the comment.
+     */
+    public function forceDelete(User $user, Comment $comment): bool
     {
+        return $user->hasRole('admin');
     }
 }

@@ -62,7 +62,7 @@
                 </div>
             </div>
             <div class="active-cat-carusel">
-                @foreach ($latest_articles as $article)
+                @foreach ($latestArticles as $article)
                     <div class="item single-cat">
                         <img src="{{asset('storage/'.$article->image)}}" alt="{{$article->image}}"/>
                         <div class="date mt-20 mb-20">{{$article->created_at->diffForHumans()}}</div>
@@ -86,7 +86,7 @@
             </div>
             <div class="container">
                 <div class="row justify-content-center">
-                    @foreach ($popular_articles as $article)
+                    @foreach ($popularArticles as $article)
                         <div class="single-posts col-lg-4 col-sm-4 mb-3">
                             <img class="img-fluid" src="{{asset('storage/'.$article->image)}}"
                                  alt="{{$article->image}}">

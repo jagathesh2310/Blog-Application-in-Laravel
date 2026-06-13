@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\FrontPanel;
 
 use App\Http\Controllers\Controller;
@@ -9,7 +11,20 @@ class TagController extends Controller
 {
     public function index()
     {
-        $tags = Tag::all();
+        $tags = Tag::query()
+            ->withCount('articles')
+            ->paginate(12);
+
         return view('front-panel.tags', compact('tags'));
+    }
+
+    public function show(Tag $tag)
+    {
+        $articles = $tag->articles()
+            ->where('status', 'published')
+            ->latest()
+            ->paginate(10);
+
+        return view('front-panel.tag', compact('tag', 'articles'));
     }
 }
